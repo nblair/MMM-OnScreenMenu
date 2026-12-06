@@ -109,6 +109,7 @@ menuItems: {
     * Reload the MM² script (if using `pm2`) - `restart`
     * Stop the MM² script (if using `pm2`) - `stop`
     * Reboot the server - `reboot`
+    * Reboot once into another OS on a PINN or NOOBS multi-boot card - `rebootToPartitionX`, with the OS's boot partition number in `partition` (see `installed_os.json` on the SETTINGS partition). Runs `sudo reboot <partition>`; the multi-boot menu's default is unchanged. Example: `rebootToPartition1: { title: "Play games", icon: "gamepad", partition: 6 }`
     * Shutdown the server - `shutdown`
     * *Default commands are for running MM² using PM2 & Electron on Debian Linux (Raspian); e.g. the default installation. You can customize `reboot`, `shutdown`, `restart` commands as needed in `node_helper.js`. and set the PM2 process name using the `pm2ProcessName` config option (Default: "mm")*
 + Module Control:

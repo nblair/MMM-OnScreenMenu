@@ -204,6 +204,8 @@ Module.register("MMM-OnScreenMenu", {
                 actionDetail.payload);
         } else if (nodeActions.indexOf(actionName) !== -1) {
             this.sendSocketNotification("PROCESS_ACTION", actionName);
+        } else if (actionName.startsWith("rebootToPartition")) {
+            this.sendSocketNotification("PROCESS_ACTION", { action: "rebootToPartition", partition: actionDetail.partition });
         } else if (actionName === "refresh") {
             window.location.reload(true);
         } else if (actionName === "toggleTouchMode") {

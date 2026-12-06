@@ -28,6 +28,17 @@ module.exports = NodeHelper.create({
         var screenStatus;
         var win;
 
+        if (typeof payload === "object" && payload.action === "rebootToPartition") {
+            // One-time boot into another OS's boot partition (PINN/NOOBS multi-boot); the multi-boot default is unchanged.
+            var partition = Number(payload.partition);
+            if (!Number.isInteger(partition) || partition < 1 || partition > 63) {
+                console.log(`MMM-OnScreenMenu: rebootToPartition needs a partition number from 1 to 63, got ${payload.partition}`);
+                return;
+            }
+            exec(`sudo reboot ${partition}`, opts, (error, stdout, stderr) => { self.checkForExecError(error, stdout, stderr); });
+            return;
+        }
+
         switch (payload) {
             case "monitorOn":
                 screenStatus = exec("tvservice --status", opts,
